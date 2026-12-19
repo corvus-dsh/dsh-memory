@@ -5,13 +5,13 @@
 
 > ## 迁入本仓的理由（2026-11-14）
 >
-> 本文原先躺在工作区根的 `D:\持久层能力架构\docs\backlog\harvest-hardening.md` —— **不在任何 git 仓里**。
+> 本文原先躺在工作区根的 `<workspace>\docs\backlog\harvest-hardening.md` —— **不在任何 git 仓里**。
 > 于是它虽然写下了硬约束（见 §C2 的「约束迁移条件」），却**不受版本控制**：
 > 改错了没有 diff，删掉了没有记录，别人 clone 这个仓也看不到它。
 >
 > **约束记录不受版本控制，等于没写。** 它讲的是 `dsh-memory` 的 `harvest` 行为，
-> 所以归位到 `dsh-memory/docs/`；同时把文中引用的 3 份事故证据
-> （`docs/incidents/2026-11-08-harvest/`）一并迁入，否则文档里的路径是断的。
+> 所以归位到 `dsh-memory/docs/`；文中引用的 3 份事故证据属于本地诊断产物，
+> 只保存在本地证据目录，不随仓库发布。
 
 ## 触发事件
 
@@ -24,14 +24,14 @@
 | 命令 | `memory_harvest`（无参数，`harvestLimit: 3`） |
 | 报告 | `ok:false`，`scanned:3`，`harvested:[]`，`skipped:[]`，`suggestionsQueued:0` |
 | 台账 | `epoch {retired:2,transferred:2}`，`deferred:false`，`skipped:[]`（布局清单 + epoch 两道闸门都过） |
-| 被尝试的会话 | `auto-graft-mw3jlyw8-mnypmg`、`auto-graft-mw3ob7d3-rzsy6u`、`auto-graft-mw630kov-3fv4mo`（台账数组顺序前三） |
+| 被尝试的会话 | 三个已退休源会话（台账数组顺序前三；id 不在此列出） |
 | 记录写入 | **零**：`negatives/facts/experiences/suggestions/processed/negatives-archive` 全部 `absent -> absent` |
-| 诊断落盘 | 3 份 `last-extraction-raw-*.txt`（862B / 734B / 13B），已移入 `docs/incidents/2026-11-08-harvest/` |
+| 诊断落盘 | 3 份 `last-extraction-raw-*.txt`（862B / 734B / 13B）；它们是运行时诊断产物，只保存在本地证据目录，不随仓库发布 |
 | 耗时 | 诊断文件名时间戳 `13:51:23Z → 13:52:37Z`，首末跨度 **74 秒**（含收尾报告约 80–90 秒） |
 | token | **harvest 报告不含 token 字段**；会话级读数 `399,109 → 556,017`（+156,908）覆盖了同期面板排查与第 1 组四批工作，**不可归因于本次 harvest** |
 | 退避 | `processed.json` 未被写入 ⇒ 这 3 个会话保留在下一轮队列里 |
 
-失败原文（两份带工具标记、一份为空）见 `docs/incidents/2026-11-08-harvest/`。
+失败原文（两份带工具标记、一份为空）属于本地事故证据，不随仓库发布。
 
 ## A. 抽取鲁棒性（extract.ts）— 优先级中
 

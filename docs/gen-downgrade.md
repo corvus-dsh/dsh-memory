@@ -52,8 +52,8 @@ downgrade ⇔ mode === 'always'
 
 ## 4. 实测（2026-11-19，profile `desktop`）
 
-路径：`C:\Users\89283\.dsh\profiles\desktop\data\dsh-memory`、
-`...\data\dsh-graft-slice\.graft-targets.json`、技能目录 `C:\Users\89283\.agents\skills`。
+路径：`C:\Users\<username>\.dsh\profiles\desktop\data\dsh-memory`、
+`...\data\dsh-graft-slice\.graft-targets.json`、技能目录 `C:\Users\<username>\.agents\skills`。
 
 | 量 | 实测 |
 |---|---|
